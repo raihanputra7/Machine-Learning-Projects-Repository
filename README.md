@@ -2,6 +2,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-F7931E.svg?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00.svg?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-orange.svg?logo=jupyter&logoColor=white)](https://jupyter.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -29,23 +30,28 @@ MACHINE LEARNING/
 │   ├── diabetes.csv                                          # Pima Indians Diabetes Database (768 baris)
 │   └── prediksi_diabetes_pima.ipynb                          # Notebook klasifikasi diabetes dengan SVM & ML
 │
-└── SVM Regresi-Prediksi-Gaji/
-    ├── latihan_sklearn_svr.md                                # Panduan materi & dokumentasi evaluasi SVR
-    ├── Salary_Data.csv                                       # Dataset pengalaman kerja & gaji (30 baris)
-    └── prediksi_gaji_svr.ipynb                               # Notebook implementasi & analisis underfitting SVR
+├── SVM Regresi-Prediksi-Gaji/
+│   ├── latihan_sklearn_svr.md                                # Panduan materi & dokumentasi evaluasi SVR
+│   ├── Salary_Data.csv                                       # Dataset pengalaman kerja & gaji (30 baris)
+│   └── prediksi_gaji_svr.ipynb                               # Notebook implementasi & analisis underfitting SVR
+│
+└── Tensorflow Klasifikasi Kucing dan Anjing/
+    ├── README.md                                             # Penjelasan detail proyek klasifikasi kucing vs anjing
+    └── latihan_tensorflow_klasifikasi_kucing_vs_anjing.ipynb # Notebook CNN & Transfer Learning (MobileNetV2)
 ```
 
 ---
 
 ## 📌 Ringkasan Proyek
 
-Berikut adalah matriks komparasi dari ketiga proyek yang ada di dalam repositori ini:
+Berikut adalah matriks komparasi dari keempat proyek yang ada di dalam repositori ini:
 
 | No | Nama Proyek | Tipe Masalah | Dataset | Algoritma Utama | Metrik Evaluasi | Hasil Terbaik |
 |:---:|---|:---:|---|---|---|:---:|
 | **1** | **Prediksi Biaya Asuransi Kesehatan** | Regresi | `insurance.csv` (1.338 baris, 7 atribut) | Linear Regression, Gradient Boosting Regressor | MAE, MSE, RMSE, $R^2$ | **Gradient Boosting** ($R^2 = 0{,}876$) |
 | **2** | **Klasifikasi Diabetes Pasien Pima** | Klasifikasi | `diabetes.csv` (768 baris, 8 atribut) | Support Vector Classifier (SVC), Logistic Regression, K-NN | Accuracy, Precision, Recall, F1, ROC-AUC | **Logistic Regression** (ROC-AUC: $0{,}829$) / **KNN** (Acc: $76{,}0\%$) |
 | **3** | **Prediksi Gaji Karyawan (SVR)** | Regresi | `Salary_Data.csv` (30 baris, 1 atribut) | Support Vector Regression (SVR RBF), Linear Regression | MAE, MSE, RMSE, $R^2$ | Analisis Batas $C$ SVR vs. **Linear Regression** ($R^2 = 0{,}762$) |
+| **4** | **Klasifikasi Gambar Kucing vs Anjing** | Klasifikasi Gambar (Deep Learning) | *Cats and Dogs* Kaggle (275 latih, 70 validasi) | CNN, Transfer Learning (MobileNetV2) | Accuracy, Precision, Recall, F1 | **MobileNetV2** (Acc: $94{,}3\%$, percobaan awal) |
 
 ---
 
@@ -93,6 +99,19 @@ Berikut adalah matriks komparasi dari ketiga proyek yang ada di dalam repositori
 
 ---
 
+### 4. 🐱 Klasifikasi Gambar Kucing vs Anjing (CNN & Transfer Learning)
+* **Direktori:** [`Tensorflow Klasifikasi Kucing dan Anjing/`](./Tensorflow%20Klasifikasi%20Kucing%20dan%20Anjing/)
+* **Deskripsi:** Membangun model *deep learning* untuk mengklasifikasikan gambar kucing (`cat`) dan anjing (`dog`) menggunakan dataset *Cats and Dogs* dari Kaggle (`marquis03/cats-and-dogs`) yang diunduh otomatis melalui `kagglehub`.
+* **Highlight Metodologi:**
+  * Normalisasi nilai piksel (`rescale=1./255`) serta augmentasi data latih menggunakan `ImageDataGenerator` (rotasi, pergeseran, *zoom*, *shear*, dan *horizontal flip*) dengan resolusi input `160×160` piksel.
+  * Penanganan ketidakseimbangan kelas (180 gambar anjing vs 95 gambar kucing pada data latih) menggunakan `class_weight`.
+  * Perbandingan antara arsitektur **CNN** dari nol (4 blok `Conv2D` → `BatchNormalization` → `MaxPooling2D`, `GlobalAveragePooling2D`, `Dropout`) dengan **Transfer Learning (MobileNetV2)** berbobot ImageNet yang dibekukan.
+* **Temuan Utama:**
+  * Pada percobaan awal (70 data validasi), model CNN dari nol cenderung menebak kelas mayoritas (akurasi $65{,}7\%$, recall kucing $0{,}00$, recall anjing $1{,}00$).
+  * **MobileNetV2 (Transfer Learning)** berkinerja jauh lebih baik pada dataset berukuran kecil dan tidak seimbang, mencapai akurasi validasi **$94{,}3\%$** (recall kucing $0{,}88$, recall anjing $0{,}98$, F1 kucing $0{,}91$, F1 anjing $0{,}96$).
+
+---
+
 ## 💻 Cara Menjalankan Proyek Secara Lokal
 
 ### Prasyarat
@@ -100,8 +119,8 @@ Pastikan Anda telah menginstal **Python 3.8+** dan Git di perangkat Anda.
 
 ### 1. Kloning Repositori
 ```bash
-git clone https://github.com/raihanputra7/Medical-Insurance-Cost-Prediction-with-Linear-Progression-byRaihanPN.git
-cd Medical-Insurance-Cost-Prediction-with-Linear-Progression-byRaihanPN
+git clone https://github.com/raihanputra7/Machine-Learning-Projects-Repository.git
+cd Machine-Learning-Projects-Repository
 ```
 
 ### 2. Membuat Virtual Environment (Opsional tapi Direkomendasikan)
@@ -115,7 +134,7 @@ source venv/bin/activate
 
 ### 3. Menginstal Dependensi
 ```bash
-pip install numpy pandas scikit-learn matplotlib seaborn jupyter
+pip install numpy pandas scikit-learn matplotlib seaborn jupyter tensorflow kagglehub
 ```
 
 ### 4. Menjalankan Jupyter Notebook
@@ -131,6 +150,8 @@ Buka salah satu folder proyek dan jalankan berkas `.ipynb` secara berurutan (*Ru
 * **Manipulasi & Analisis Data:** [Pandas](https://pandas.pydata.org/), [NumPy](https://numpy.org/)
 * **Visualisasi Data:** [Matplotlib](https://matplotlib.org/), [Seaborn](https://seaborn.pydata.org/)
 * **Machine Learning:** [Scikit-Learn](https://scikit-learn.org/)
+* **Deep Learning:** [TensorFlow](https://www.tensorflow.org/) / Keras
+* **Dataset Loader:** `kagglehub`
 * **Lingkungan Eksperimen:** [Jupyter Notebook](https://jupyter.org/), Google Colaboratory
 
 ---
