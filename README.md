@@ -8,7 +8,7 @@
 
 Selamat datang di repositori utama kumpulan proyek praktikum **Machine Learning** yang dikembangkan oleh **Raihan Putra Nurhamsyah** (Mahasiswa Teknik Informatika, Universitas Pamulang).
 
-Repositori ini memuat implementasi end-to-end berbagai algoritma Machine Learning terawasi (*Supervised Learning*), baik untuk permasalahan **Regresi** maupun **Klasifikasi**. Setiap proyek disusun secara sistematis mulai dari pengumpulan data (*Data Collection*), pembersihan data (*Data Cleaning*), rekayasa fitur (*Feature Engineering*), analisis eksplorasi data (*EDA & ExDA*), pembagian data (*Data Splitting*), pemodelan (*Modelling*), hingga evaluasi performa model (*Evaluation*) dan penarikan kesimpulan.
+Repositori ini memuat implementasi end-to-end berbagai algoritma Machine Learning dan Deep Learning, baik untuk pendekatan **Supervised Learning** (**Regresi** dan **Klasifikasi**) maupun **Unsupervised Learning** (**Clustering**). Setiap proyek disusun secara sistematis mulai dari pengumpulan data (*Data Collection*), pembersihan data (*Data Cleaning*), rekayasa fitur (*Feature Engineering*), analisis eksplorasi data (*EDA & ExDA*), pembagian data (*Data Splitting*), pemodelan (*Modelling*), hingga evaluasi performa model (*Evaluation*) dan penarikan kesimpulan.
 
 ---
 
@@ -35,16 +35,28 @@ MACHINE LEARNING/
 │   ├── Salary_Data.csv                                       # Dataset pengalaman kerja & gaji (30 baris)
 │   └── prediksi_gaji_svr.ipynb                               # Notebook implementasi & analisis underfitting SVR
 │
-└── Tensorflow Klasifikasi Kucing dan Anjing/
-    ├── README.md                                             # Penjelasan detail proyek klasifikasi kucing vs anjing
-    └── latihan_tensorflow_klasifikasi_kucing_vs_anjing.ipynb # Notebook CNN & Transfer Learning (MobileNetV2)
+├── Tensorflow Klasifikasi Kucing dan Anjing/
+│   ├── README.md                                             # Penjelasan detail proyek klasifikasi kucing vs anjing
+│   └── latihan_tensorflow_klasifikasi_kucing_vs_anjing.ipynb # Notebook CNN & Transfer Learning (MobileNetV2)
+│
+└── Submission_Akhir_BMLP_Raihan_Putra_Nurhamsyah/
+    ├── README.md                                                        # Dokumentasi proyek clustering & klasifikasi transaksi bank
+    ├── [Clustering]_Submission_Akhir_BMLP_Raihan_Putra_Nurhamsyah.ipynb # Notebook clustering K-Means, PCA, & interpretasi cluster
+    ├── [Klasifikasi]_Submission_Akhir_BMLP_Raihan_Putra_Nurhamsyah.ipynb# Notebook klasifikasi Decision Tree, Random Forest, & GridSearchCV
+    ├── data_clustering.csv                                              # Dataset terstandarisasi + kolom Target (1.945 baris)
+    ├── data_clustering_inverse.csv                                      # Dataset skala asli + kolom Target (1.945 baris)
+    ├── model_clustering.h5                                              # Model K-Means Clustering (k = 2)
+    ├── PCA_model_clustering.h5                                          # Model K-Means pembanding berbasis PCA
+    ├── decision_tree_model.h5                                           # Model klasifikasi Decision Tree
+    ├── explore_RandomForest_classification.h5                           # Model klasifikasi Random Forest
+    └── tuning_classification.h5                                         # Model Random Forest hasil GridSearchCV
 ```
 
 ---
 
 ## 📌 Ringkasan Proyek
 
-Berikut adalah matriks komparasi dari keempat proyek yang ada di dalam repositori ini:
+Berikut adalah matriks komparasi dari kelima proyek yang ada di dalam repositori ini:
 
 | No | Nama Proyek | Tipe Masalah | Dataset | Algoritma Utama | Metrik Evaluasi | Hasil Terbaik |
 |:---:|---|:---:|---|---|---|:---:|
@@ -52,6 +64,7 @@ Berikut adalah matriks komparasi dari keempat proyek yang ada di dalam repositor
 | **2** | **Klasifikasi Diabetes Pasien Pima** | Klasifikasi | `diabetes.csv` (768 baris, 8 atribut) | Support Vector Classifier (SVC), Logistic Regression, K-NN | Accuracy, Precision, Recall, F1, ROC-AUC | **Logistic Regression** (ROC-AUC: $0{,}829$) / **KNN** (Acc: $76{,}0\%$) |
 | **3** | **Prediksi Gaji Karyawan (SVR)** | Regresi | `Salary_Data.csv` (30 baris, 1 atribut) | Support Vector Regression (SVR RBF), Linear Regression | MAE, MSE, RMSE, $R^2$ | Analisis Batas $C$ SVR vs. **Linear Regression** ($R^2 = 0{,}762$) |
 | **4** | **Klasifikasi Gambar Kucing vs Anjing** | Klasifikasi Gambar (Deep Learning) | *Cats and Dogs* Kaggle (275 latih, 70 validasi) | CNN, Transfer Learning (MobileNetV2) | Accuracy, Precision, Recall, F1 | **MobileNetV2** (Acc: $94{,}3\%$, percobaan awal) |
+| **5** | **Segmentasi & Klasifikasi Transaksi Bank (BMLP)** | Clustering & Klasifikasi | Bank Transaction Dataset (2.537 mentah, 1.945 bersih) | K-Means, PCA, Decision Tree, Random Forest, GridSearchCV | Silhouette Score, Accuracy, Precision, Recall, F1 | **K-Means** ($k=2$, Silhouette: $0{,}572$) & **DT/RF/Tuned** (Acc: $100\%$) |
 
 ---
 
@@ -112,6 +125,19 @@ Berikut adalah matriks komparasi dari keempat proyek yang ada di dalam repositor
 
 ---
 
+### 5. 🏦 Segmentasi & Klasifikasi Transaksi Bank (Clustering & Klasifikasi BMLP)
+* **Direktori:** [`Submission_Akhir_BMLP_Raihan_Putra_Nurhamsyah/`](./Submission_Akhir_BMLP_Raihan_Putra_Nurhamsyah/)
+* **Deskripsi:** Proyek akhir integrasi *Unsupervised Learning* (Clustering) dan *Supervised Learning* (Klasifikasi) pada dataset transaksi perbankan (**2.537 baris mentah**, 16 atribut) untuk membentuk segmen nasabah terlebih dahulu lalu melatih model klasifikasi berbasis label cluster (`Target`).
+* **Highlight Metodologi:**
+  * Pembersihan data (`dropna()`, `drop_duplicates()` menghapus 21 duplikat, drop 7 kolom ID/IP/Date), `LabelEncoder` untuk fitur kategorikal, penghapusan outlier metode IQR (**1.945 baris bersih**), `StandardScaler` pada fitur numerik, serta *quantile binning* pada `CustomerAge` (`CustomerAge_Bin`: `Muda`, `Dewasa`, `Lansia`).
+  * Penentuan jumlah cluster optimal dengan `KElbowVisualizer` ($k=2$), pelatihan `KMeans`, pembandingan menggunakan reduksi dimensi `PCA` 2 komponen, serta *inverse transform* untuk interpretasi bisnis dan ekspor ke `data_clustering_inverse.csv`.
+  * Klasifikasi pada `data_clustering_inverse.csv` dengan One-Hot Encoding (`pd.get_dummies`, 56 kolom), *stratified train-test split* 80:20 (`1.556` latih, `389` uji), serta pembandingan **Decision Tree**, **Random Forest**, dan **GridSearchCV** (`cv=5`).
+* **Temuan Utama:**
+  * **K-Means ($k=2$)** mencapai **Silhouette Score = `0,572`**, membagi nasabah menjadi **Cluster 0** (980 transaksi; dominan usia `Dewasa`, profesi `Doctor`, lokasi `Charlotte`, rata-rata saldo `5.142,17`) dan **Cluster 1** (965 transaksi; dominan usia `Muda`, profesi `Student`, lokasi `Tucson`, rata-rata nominal transaksi `258,15`).
+  * Pada data uji (389 sampel), ketiga model klasifikasi (**Decision Tree**, **Random Forest**, dan **GridSearchCV Tuned Random Forest**) mencapai **Accuracy `1,00`**, **Precision `1,00`**, **Recall `1,00`**, dan **F1-Score `1,00`**.
+
+---
+
 ## 💻 Cara Menjalankan Proyek Secara Lokal
 
 ### Prasyarat
@@ -134,7 +160,7 @@ source venv/bin/activate
 
 ### 3. Menginstal Dependensi
 ```bash
-pip install numpy pandas scikit-learn matplotlib seaborn jupyter tensorflow kagglehub
+pip install numpy pandas scikit-learn matplotlib seaborn jupyter tensorflow kagglehub yellowbrick joblib
 ```
 
 ### 4. Menjalankan Jupyter Notebook
@@ -149,7 +175,7 @@ Buka salah satu folder proyek dan jalankan berkas `.ipynb` secara berurutan (*Ru
 * **Bahasa Pemrograman:** [Python](https://www.python.org/)
 * **Manipulasi & Analisis Data:** [Pandas](https://pandas.pydata.org/), [NumPy](https://numpy.org/)
 * **Visualisasi Data:** [Matplotlib](https://matplotlib.org/), [Seaborn](https://seaborn.pydata.org/)
-* **Machine Learning:** [Scikit-Learn](https://scikit-learn.org/)
+* **Machine Learning:** [Scikit-Learn](https://scikit-learn.org/), [Yellowbrick](https://www.scikit-yb.org/), [Joblib](https://joblib.readthedocs.io/)
 * **Deep Learning:** [TensorFlow](https://www.tensorflow.org/) / Keras
 * **Dataset Loader:** `kagglehub`
 * **Lingkungan Eksperimen:** [Jupyter Notebook](https://jupyter.org/), Google Colaboratory
